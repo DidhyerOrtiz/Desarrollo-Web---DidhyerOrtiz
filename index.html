@@ -208,15 +208,15 @@ async function cargarProductos(){
 
             let precio="";
 
-            if(producto.enOferta){
+            if(producto.enOferta && producto.precioOferta != null){
 
                 precio=`
                     <p class="precioAnterior">
-                        Q${producto.precio.toFixed(2)}
+                        Q${parseFloat(producto.precio).toFixed(2)}
                     </p>
 
                     <div class="precioOferta">
-                        Q${producto.precioOferta.toFixed(2)}
+                        Q${parseFloat(producto.precioOferta).toFixed(2)}
                     </div>
                 `;
 
@@ -224,7 +224,7 @@ async function cargarProductos(){
 
                 precio=`
                     <div class="precioNormal">
-                        Q${producto.precio.toFixed(2)}
+                        Q${parseFloat(producto.precio).toFixed(2)}
                     </div>
                 `;
 
